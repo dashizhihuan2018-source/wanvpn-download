@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index,follow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'self' file:; script-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="万能VPN 是基于 Clash Verge Rev 的 macOS 暖橙改版。预览网络概览与 GPT 并发队列，用 133 项离线演示试试任务分配。">
+  <link rel="canonical" href="https://dashizhihuan2018-source.github.io/wanvpn-download/">
+  <meta property="og:title" content="万能VPN · GPT 多开，井井有条">
+  <meta property="og:description" content="在 Clash Verge 里给 GPT 任务分工、排队、核对用量。下载 Apple Silicon 版和对应源码，或试试离线演示。">
+  <meta property="og:image" content="https://dashizhihuan2018-source.github.io/wanvpn-download/assets/home-light.png">
+  <meta property="og:url" content="https://dashizhihuan2018-source.github.io/wanvpn-download/">
+  <title>万能VPN · GPT 多开，井井有条</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-repo" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.57.1.78-.25.78-.55v-2.13c-3.19.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.3 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.48 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.07.78 2.15v3.14c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.9c0-.8.8-1.2 1.5-.8l11 7.1c.6.4.6 1.2 0 1.6l-11 7.1c-.7.4-1.5 0-1.5-.8z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 9a9 9 0 1 1 .5 8M3.5 3v6H10"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.3 4.3l2 2M17.7 17.7l2 2m0-15.4-2 2M6.3 17.7l-2 2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14.8a9 9 0 0 1-11.6-11.6A9.1 9.1 0 1 0 20.8 14.8Z"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+    <symbol id="i-flex" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><g fill="var(--pale)"><circle cx="7" cy="6" r="2.5"/><circle cx="16" cy="12" r="2.5"/><circle cx="10" cy="18" r="2.5"/></g></symbol>
+    <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="2" y="4" width="7" height="6" rx="1.5"/><rect x="2" y="14" width="7" height="6" rx="1.5"/><rect x="16" y="9" width="6" height="6" rx="1.5"/><path d="M9 7h2q2 0 2 2v6q0 2-2 2H9m4-5h3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16M7 14l4-5 4 3 6-8m-4 0h4v4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9q0 2 2 2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+  </svg>
+  <a class="skip" href="#content">跳到主要内容</a>
+  <div class="sky" id="top">
+    <header class="nav wrap">
+      <a href="#top" class="brand"><img alt="" src="assets/ladder.svg" width="47" height="47">万能VPN</a>
+      <nav aria-label="页面导航"><a href="#guide">改造手记</a><a href="#demo">并发演示</a><a href="#install">安装指南</a><a href="#faq">常见问题</a></nav>
+      <a class="repo" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.0-26007.3/WanVPN-2.6.0-26007.3-source.zip" download><svg><use href="#i-repo"/></svg>下载源码<svg class="out"><use href="#i-download"/></svg></a>
+    </header>
+    <main id="content" class="hero wrap">
+      <div class="intro">
+        <div class="edition"><span></span>macOS &nbsp; / &nbsp; Apple Silicon</div>
+        <h1>GPT 多开，<br><em>井井有条。</em></h1>
+        <p class="lede">在熟悉的 Clash Verge 里管理 GPT 并发。<wbr><br class="desktop">任务按依赖执行，线路和用量一眼可见。</p>
+        <div class="actions">
+          <a class="btn primary download" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.0-26007.3/WanVPN-2.6.0-26007.3-macOS-arm64.zip" download><svg><use href="#i-download"/></svg>下载 macOS 版</a>
+          <a class="btn ghost" href="#demo"><svg><use href="#i-play"/></svg>试试并发</a>
+        </div>
+        <a class="recipe" href="#prompt"><svg><use href="#i-copy"/></svg>获取改造提示词 <span>↓</span></a>
+        <p class="version">v2.6.0 · 26007.3 &nbsp; / &nbsp; 68.4 MiB &nbsp; / &nbsp; <a href="#install">未公证，查看说明</a></p>
+      </div>
+      <figure class="showcase">
+        <div class="aurora" aria-hidden="true"></div>
+        <img class="flight" src="assets/flight.svg" alt="">
+        <button type="button" id="zoom" class="screen" aria-label="放大查看应用界面" aria-haspopup="dialog">
+          <img id="shot" width="2112" height="1520" src="assets/home-light.png" alt="万能VPN 浅色网络概览">
+          <span><svg><use href="#i-max"/></svg></span>
+        </button>
+        <figcaption>
+          <div class="chooser" aria-label="界面预览" role="group">
+            <button type="button" data-page="home" aria-pressed="true">网络概览</button>
+            <button type="button" data-page="queue" aria-pressed="false">并发队列</button>
+            <i></i>
+            <button type="button" data-theme="light" aria-pressed="true" aria-label="预览浅色界面" title="浅色"><svg><use href="#i-sun"/></svg></button>
+            <button type="button" data-theme="dark" aria-pressed="false" aria-label="预览深色界面" title="深色"><svg><use href="#i-moon"/></svg></button>
+          </div>
+        </figcaption>
+      </figure>
+    </main>
+    <img class="hills" alt="" src="assets/hills.svg">
+  </div>
+  <section class="guide wrap" id="guide" aria-labelledby="guide-title">
+    <div class="eyebrow">改造手记</div>
+    <h2 id="guide-title">从 Clash Verge 到万能VPN</h2>
+    <div class="features" id="features">
+      <article><span><svg><use href="#i-flex"/></svg></span><div><h3>怎么改</h3><p>沿用原内核、订阅和规则。选装 OpenCodex 补丁后，大小请求分队上传，长内容无损压缩。</p></div></article>
+      <article><span><svg><use href="#i-tasks"/></svg></span><div><h3>加了什么</h3><p>换上橙色界面和小梯子图标。进入「GPT 并发」可并行跑 8 项任务、自动降载、测线路、查峰值和 Token 用量。</p></div></article>
+      <article><span><svg><use href="#i-chart"/></svg></span><div><h3>效果怎样</h3><p>GPT 上传峰值 <strong>8.87 MiB/s</strong>，同轮均速 <strong>3.38 MiB/s</strong>。测试期间出现超时，已恢复默认并发。</p></div></article>
+    </div>
+    <div class="prompt" id="prompt">
+      <div class="prompt-top">
+        <h3>一句话提示词</h3>
+        <button type="button" class="btn primary" id="copyPrompt" aria-describedby="promptStatus"><svg><use href="#i-copy"/></svg>复制提示词</button>
+      </div>
+      <p id="promptText">请改造现有 Clash Verge，保留订阅和规则，为 GPT 多开加入请求分流、无损压缩和自适应并发，上传不限速，实测峰值、均速和超时率。</p>
+      <span id="promptStatus" role="status"></span>
+    </div>
+    <a class="inline" href="https://github.com/dashizhihuan2018-source/wanvpn-download/blob/main/GUIDE.md" target="_blank" rel="noreferrer">查看实现和复测步骤 ↗</a>
+  </section>
+  <section class="demo wrap" id="demo" aria-labelledby="demo-title">
+    <div class="demo-intro">
+      <div class="eyebrow">离线演示</div>
+      <h2 id="demo-title">133 项任务，<br>先分工，再汇总。</h2>
+      <p>先计算 1 到 120 的平方，每十个数做一次小计。最后，等 12 份小计都交齐，再算出总和。</p>
+      <p class="muted">拖动滑块改变同时运行的任务数。演示只在浏览器内计算，不连接模型，也不消耗额度。</p>
+      <a class="inline" href="#results">查看本地验证结果 <span>↓</span></a>
+    </div>
+    <div class="sim">
+      <div class="sim-bar"><label for="lanes">并发上限</label><input id="lanes" min="1" max="8" step="1" type="range" value="4"><output for="lanes" id="laneCount">4 路</output></div>
+      <div class="grid-label"><span>120 个分项</span><span>12 个小计</span></div>
+      <div id="grid" aria-hidden="true"></div>
+      <div class="sim-status"><div><strong id="done">0</strong><span> / 133 已完成</span></div><span id="phase" role="status">准备就绪</span></div>
+      <div class="sim-footer"><button class="btn primary" id="play" type="button">开始演示</button><button class="reset" id="reset" type="button"><svg><use href="#i-reset"/></svg>重置</button><span id="active">运行中 0</span></div>
+      <noscript>请开启 JavaScript 来运行离线演示。</noscript>
+    </div>
+  </section>
+  <section class="results wrap" id="results" aria-label="本地验证结果">
+    <div><span>133 <small>/ 133</small></span><p>合成任务结果正确</p></div>
+    <div><span>8 <small>路</small></span><p>客户端峰值并行任务</p></div>
+    <div><span>0 <small>次</small></span><p>再次运行时重复提交</p></div>
+    <p>实测使用本机 Codex CLI、配套 OpenCodex 补丁、双内核 AnyTLS 回环和模拟上游。上游同时接收最多 6 路小请求。未调用公网模型。<a href="https://github.com/dashizhihuan2018-source/wanvpn-download/blob/main/VERIFY.md" target="_blank" rel="noreferrer">查看记录 ↗</a></p>
+  </section>
+  <section class="install" id="install" aria-labelledby="install-title">
+    <div class="wrap install-inner">
+      <div>
+        <img src="assets/ladder.svg" class="app-icon" width="82" height="82" alt="">
+        <h2 id="install-title">在 Mac 上使用</h2>
+        <p>仅支持 Apple Silicon Mac。免登录下载，需自备代理订阅或配置。</p>
+        <a class="btn primary download" download href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.0-26007.3/WanVPN-2.6.0-26007.3-macOS-arm64.zip"><svg><use href="#i-download"/></svg>下载 macOS 版</a>
+        <a class="source-link" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.0-26007.3/WanVPN-2.6.0-26007.3-source.zip" download><svg><use href="#i-download"/></svg>下载本版对应源码</a>
+        <a class="source-link" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.0-26007.3/SHA256SUMS.txt" download><svg><use href="#i-download"/></svg>下载两份文件的 SHA-256</a>
+      </div>
+      <ol>
+        <li><h3>下载并核对安装包</h3><p>在终端输入 <code>shasum -a 256</code>，加一个空格，拖入安装包后回车。结果应与下方一致。</p>
+          <div class="digest"><code id="checksum">544f48362cf696f9c99eaf3d0f9c6982ff2107312bf79e36c060bd955b86c2b5</code><button id="copy" type="button" title="复制 SHA-256" aria-label="复制 SHA-256"><svg><use href="#i-copy"/></svg></button></div><span id="copied" role="status"></span></li>
+        <li><h3>备份配置后安装</h3><p>等任务结束后退出 Clash Verge，解压并将「万能VPN」移入「应用程序」。两者沿用同一配置，只运行一个。本版仅有临时签名，未经 Apple 公证。若系统阻止打开，请保留原版或审阅源码后自行构建。</p></li>
+        <li><h3>先跑一次离线自测</h3><p>安装 Xcode 命令行工具后，在「GPT 并发 → 并发队列」运行自测。正式派单需已登录的 Codex CLI 和本机 Git 工作目录。建议从 2 路开始。</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">常见问题</h2>
+    <div>
+      <details><summary>8 路并发能跑到 8 MiB/s 吗？<svg><use href="#i-plus"/></svg></summary><p>8 路是任务并发上限。持续 8 MiB/s 需要约 67.1 Mbps 的有效上行，还受节点、其他上传和上游处理影响。首页显示代理合计流量，截图仅说明界面。线路容量可参考「线路与诊断」三轮合成测速，GPT 实际上行看分组采样。</p></details>
+      <details><summary>能给多个已打开的 GPT 窗口统一排队吗？<svg><use href="#i-plus"/></svg></summary><p>应用队列负责从这里提交的任务。多个窗口共用同一个已适配的 OpenCodex 服务时，符合条件的请求会共享上传队列。浏览器和其他独立服务的请求不会自动纳入。</p></details>
+      <details><summary>会改动我的订阅或 OpenCodex 吗？<svg><use href="#i-plus"/></svg></summary><p>安装包不含订阅、节点账号和 API 密钥，沿用原应用配置。使用 GPT 线路功能需有唯一的、名称包含 ChatGPT 的手动选择组。源码包附可选的 OpenCodex 上传补丁，应用不会自动改写服务。未装 OpenCodex 时可选择沿用 CLI 网络，流量可能不经过代理。</p></details>
+      <details><summary>哪些数据会发往外部？<svg><use href="#i-plus"/></svg></summary><p>网站托管在 GitHub Pages。演示在浏览器内运行，无需账号。应用中的真实派单会把任务和相关上下文发给模型服务，并消耗额度。线路测速会访问外部测速服务。</p></details>
+    </div>
+  </section>
+  <footer class="wrap"><a class="brand" href="#top"><img alt="" src="assets/ladder.svg" width="37" height="37">万能VPN</a><div>Copyright © 2026 Nankong. 保留所有权利<br><span>Clash Verge Rev 独立改版 · <a href="https://github.com/dashizhihuan2018-source/wanvpn-download/blob/main/LICENSE">GPL-3.0</a> · <a href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/tag/v2.6.0-26007.3">发行说明</a></span></div><a class="back" href="#top">回到顶部 ↑</a></footer>
+  <dialog id="viewer" aria-label="应用界面大图"><button id="close" type="button" aria-label="关闭大图" autofocus><svg><use href="#i-close"/></svg></button><img id="large" alt=""></dialog>
+</body>
+</html>
