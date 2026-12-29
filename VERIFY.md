@@ -1,12 +1,12 @@
 # 万能VPN · 验证摘要
 
-## 真实流量采样
+## 历史流量采样
 
 临时把大请求并发从 10 调到 11，记录了约 348 秒的 GPT 分组流量。约 1 秒峰值为 **8.87 MiB/s**，最佳约 60 秒均速 3.75 MiB/s，整段均速 **3.38 MiB/s**。期间记录到 4 次超时，恢复 10 个大请求位和 6 个轻量请求位。部分请求早于该时段开始，负载也在变化，单次结果不能证明多开一路带来的增益。
 
 客户端并行任务数、网关同时上传的请求数、线路吞吐量分别统计。实测是改造过程中的一组样本，不能保证持续 8 MiB/s。公开版本不会按 8 MiB/s 限速。
 
-## 26007.3 隔离验证
+## 2.6.2 隔离验证
 
 | 检查 | 结果 |
 | --- | --- |
@@ -14,9 +14,13 @@
 | 并发和重跑 | 客户端峰值 8 路，模拟上游峰值 6 路，重跑新增 0 次提交 |
 | 本机模式、配套网关模式 | 两种模式各 3 项，暂停和继续均通过 |
 | 应用外观 | 常规与紧凑尺寸，浅色和深色各验证一次 |
+| Token 统计 | 15 项单元测试通过，覆盖跨日、缓存与推理、重复回执等情况。首页与明细另外核对了去重、缺失和部分统计 |
+| 源码复建 | 7 个上游文件及 3 个归档校验通过。重建后 45 个文件相同，主程序仅构建 UUID 和临时签名不同 |
+
+安装包的 SHA-256 以[本版清单](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.2/SHA256SUMS.txt)为准。网站预览使用 2.6.2 界面组件和虚构数据。安装包及源码包中保留的组件署名沿用原始改版日期。
 
 本轮回环使用实际 Codex CLI 和本地模拟上游，没有请求公网模型。合成测试、实网采样与网站演示互相独立。源码包中 `wanvpn/BUILD.md` 列出复测方法。
 
-[下载页](https://dashizhihuan2018-source.github.io/wanvpn-download/) · [对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.0-26007.3/WanVPN-2.6.0-26007.3-source.zip) · [改造说明](GUIDE.md)
+[下载页](https://dashizhihuan2018-source.github.io/wanvpn-download/) · [对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.2/WanVPN-2.6.2-source.zip) · [改造说明](GUIDE.md)
 
 Copyright © 2026 Nankong. 保留所有权利

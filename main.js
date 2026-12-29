@@ -4,6 +4,16 @@ const byId = id => document.getElementById(id);
 const viewer = byId('viewer');
 const preview = byId('shot');
 const choices = document.querySelectorAll('.chooser button');
+const captions = {home:'网络概览', queue:'并发队列', tokens:'任务用量'};
+const previewStatus = byId('previewStatus');
+function updatePreview() {
+  const valid = preview.naturalWidth > 0;
+  previewStatus.hidden = valid;
+  byId('zoom').disabled = !valid;
+}
+preview.addEventListener('error', updatePreview);
+preview.addEventListener('load', updatePreview);
+if (preview.complete) updatePreview();
 let page = 'home';
 let theme = 'light';
 for (const item of choices) {
@@ -14,8 +24,11 @@ for (const item of choices) {
       const on = button.dataset.page === page || button.dataset.theme === theme;
       button.setAttribute('aria-pressed', String(on));
     }
-    preview.src = 'assets/' + page + '-' + theme + '.png';
-    preview.alt = '万能VPN ' + (theme === 'light' ? '浅色' : '深色') + (page === 'home' ? '网络概览' : '并发队列');
+    byId('zoom').disabled = true;
+    previewStatus.hidden = true;
+    preview.src = 'assets/' + page + '-' + theme + '.png?v=2.6.2';
+    preview.alt = '万能VPN 2.6.2 ' + (theme === 'light' ? '浅色' : '深色') + captions[page] + '，示例数据';
+    if (preview.complete) updatePreview();
   });
 }
 byId('zoom').addEventListener('click', () => {
@@ -137,3 +150,53 @@ function bindCopy(buttonId,sourceId,statusId,name) {
 }
 bindCopy('copy','checksum','copied',' SHA-256');
 bindCopy('copyPrompt','promptText','promptStatus','提示词');
+
+// All four examples are local fixtures. No account, file or network access.
+const periodPicker = document.querySelector('.period');
+const examples = [...byId('samples').tBodies[0].rows];
+const periods = [...periodPicker.querySelectorAll('button')];
+const digits = new Intl.NumberFormat('zh-CN');
+const value = n => digits.format(n);
+const sumRow = byId('samples').tFoot.rows[0];
+function fillRow(row, input, output) {
+  [input,output,input + output].forEach((n,i) => { row.cells[i + 1].textContent = value(n); });
+}
+function showPeriod(selected) {
+  const key = selected.dataset.period;
+  let input = 0, output = 0;
+  periods.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+  for (const row of examples) {
+    const [read,write,cache,reason,count] = row.dataset[key].split(',').map(Number);
+    fillRow(row,read,write);
+    input += read;
+    output += write;
+    const rate = key === 'minute' ? ' · 输入 ' + value(read / 60) + '、输出 ' + value(write / 60) + ' tok/s' : '';
+    row.nextElementSibling.cells[0].textContent = count ? value(count) + ' 次回报 · 缓存命中 ' + value(cache) + ' · 推理 ' + value(reason) + rate : '近 60 秒没有新的计量回执。';
+  }
+  sumRow.cells[0].textContent = selected.textContent;
+  fillRow(sumRow,input,output);
+  byId('usage-summary').textContent = selected.textContent + '共 ' + value(input + output) + ' Token';
+}
+examples.forEach((row,index) => {
+  const name = row.cells[0];
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.textContent = name.textContent;
+  name.replaceChildren(toggle);
+  const detail = document.createElement('tr');
+  detail.id = 'usage-detail-' + index;
+  detail.hidden = true;
+  detail.className = 'usage-detail';
+  detail.insertCell().colSpan = 4;
+  row.after(detail);
+  toggle.setAttribute('aria-controls',detail.id);
+  toggle.setAttribute('aria-expanded','false');
+  toggle.addEventListener('click', () => {
+    detail.hidden = !detail.hidden;
+    toggle.setAttribute('aria-expanded',String(!detail.hidden));
+  });
+});
+periods.forEach(button => button.addEventListener('click', () => showPeriod(button)));
+showPeriod(periods.find(button => button.getAttribute('aria-pressed') === 'true'));
+byId('usage-tip').textContent = '点任务名展开明细。';
+periodPicker.hidden = false;

@@ -4,13 +4,23 @@
 
 在熟悉的 Clash Verge 里管理 GPT 并发。沿用订阅和规则，加入并发队列、线路诊断和用量统计。
 
-## 2.6.0 · 26007.3
+## 2.6.2 · Apple Silicon
 
-[下载 macOS 版](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.0-26007.3/WanVPN-2.6.0-26007.3-macOS-arm64.zip) · [下载本版对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.0-26007.3/WanVPN-2.6.0-26007.3-source.zip) · [SHA-256](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.0-26007.3/SHA256SUMS.txt)
+[下载 macOS 版](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.2/WanVPN-2.6.2-macOS-arm64.zip) · [下载本版对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.2/WanVPN-2.6.2-source.zip) · [SHA-256](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.2/SHA256SUMS.txt)
 
-适用于 Apple Silicon Mac，需自备代理配置。安装包仅有本地临时签名，未经 Apple 公证。请在更换前备份原应用和配置，退出原版后再使用。若系统阻止打开，请保留原版或审阅源码后自行构建。
+适用于 Apple Silicon Mac，需自备代理配置。主程序标注 macOS 11，随包转发工具要求 macOS 13 或以上。安装包仅有本地临时签名，未经 Apple 公证。请在更换前备份原应用和配置，退出原版后再使用。若系统阻止打开，请保留原版或审阅源码后自行构建。
 
-**软件源码请下载 [WanVPN-2.6.0-26007.3-source.zip](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.0-26007.3/WanVPN-2.6.0-26007.3-source.zip)**。GitHub 自动生成的 “Source code” 只有下载页文件。软件源码包内含本版改动、构建脚本、可选的 OpenCodex 适配和上游内核、服务组件源码，解压后从 `先读我.md` 开始。
+**软件源码请下载 [WanVPN-2.6.2-source.zip](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.2/WanVPN-2.6.2-source.zip)**。GitHub 自动生成的 “Source code” 只有下载页文件。软件源码包内含本版改动、构建脚本、可选的 OpenCodex 适配和上游内核、服务组件源码，解压后从 `先读我.md` 开始。
+
+## 按任务查看 Token
+
+打开「GPT 并发 → Token 统计 → 任务实时用量」，按任务名或编号搜索。也可从「并发队列」进入当前批次，点「查看全部」打开完整列表。
+
+- 任务页每 5 秒检查一次回执，列出最近一次、今日、累计的输入和输出。点开任务可查看近 60 秒均速、缓存命中、推理和回报次数。
+- 今日从本机零点开始。缓存包含在输入中，推理包含在输出中。没有分项的历史记录单列，未回报显示为「—」。
+- 首页按根任务去重，显示可拆分的累计输入与输出。首页速率取网关近 5 分钟的数据。
+
+[试用示例数据](https://dashizhihuan2018-source.github.io/wanvpn-download/#usage) · [安装说明](https://dashizhihuan2018-source.github.io/wanvpn-download/#install) · [上一版 2.6.0（26007.3）](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/tag/v2.6.0-26007.3)
 
 ## 一句话提示词
 

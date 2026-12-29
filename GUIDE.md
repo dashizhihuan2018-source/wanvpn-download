@@ -12,8 +12,20 @@
 | 上传分流 | 同一网关下，符合条件的小请求直发，其他请求按大小分队。拿到响应头就放行下一项 | `wanvpn/opencodex/codex-upload.ts` |
 | 减少传输 | 长内容用 Zstd 无损压缩，至少节省 5% 才采用。排队和网络请求分别计时 | `wanvpn/opencodex/responses.diff` |
 | 线路与用量 | 看 GPT 实际峰值、四路合成测速和 Token 用量。增加暖橙主题与小梯子图标 | `src/pages/collaboration.tsx` |
+| 任务用量 | 按会话和队列任务读取计量回执，按本机日期归日，支持搜索和切换排序 | `wanvpn/helpers/gpt_tokens.py`、`src/pages/task-tokens.tsx` |
+| 首页汇总 | 按根任务去重，悬停可查看精确的累计值和未拆分记录 | `src/components/home/orange-overview.tsx` |
 
 安装应用即可使用任务队列。压缩和分流需要另外适配 OpenCodex 2.7.35，安装包不会自动修改它。浏览器里的聊天窗口不会自动接入。
+
+## 按任务查看 Token
+
+打开「GPT 并发 → Token 统计 → 任务实时用量」，按任务名或编号搜索。也可从「并发队列」进入当前批次，点「查看全部」打开完整列表。
+
+- 任务页每 5 秒检查一次回执，列出最近一次、今日、累计的输入和输出。点开任务可查看近 60 秒均速、缓存命中、推理和回报次数。
+- 今日从本机零点开始。缓存包含在输入中，推理包含在输出中。没有分项的历史记录单列，未回报显示为「—」。
+- 首页按根任务去重，显示可拆分的累计输入与输出。首页速率取网关近 5 分钟的数据。
+
+[试用示例数据](https://dashizhihuan2018-source.github.io/wanvpn-download/#usage) · [安装说明](https://dashizhihuan2018-source.github.io/wanvpn-download/#install) · [上一版 2.6.0（26007.3）](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/tag/v2.6.0-26007.3)
 
 ## 怎么复测
 
@@ -21,6 +33,6 @@
 2. 分开记录代理总流量、GPT 上传峰值、整段均速和超时次数。
 3. 如果首个回复变慢或超时增多，回到上一个稳定档位。
 
-[实测摘要](VERIFY.md) · [公开下载页](https://dashizhihuan2018-source.github.io/wanvpn-download/) · [对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.0-26007.3/WanVPN-2.6.0-26007.3-source.zip)
+[实测摘要](VERIFY.md) · [公开下载页](https://dashizhihuan2018-source.github.io/wanvpn-download/) · [对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.2/WanVPN-2.6.2-source.zip)
 
 Copyright © 2026 Nankong. 保留所有权利
