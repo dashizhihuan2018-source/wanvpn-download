@@ -26,8 +26,8 @@ for (const item of choices) {
     }
     byId('zoom').disabled = true;
     previewStatus.hidden = true;
-    preview.src = 'assets/' + page + '-' + theme + '.png?v=2.6.2';
-    preview.alt = '万能VPN 2.6.2 ' + (theme === 'light' ? '浅色' : '深色') + captions[page] + '，示例数据';
+    preview.src = 'assets/' + page + '-' + theme + '.png?v=2.7.0';
+    preview.alt = '万能VPN 2.7.0 ' + (theme === 'light' ? '浅色' : '深色') + captions[page] + '，示例数据';
     if (preview.complete) updatePreview();
   });
 }
@@ -115,13 +115,14 @@ function reset() {
 }
 lanes.addEventListener('input', () => {
   byId('laneCount').value = lanes.value + ' 路';
+  lanes.setAttribute('aria-valuetext', byId('laneCount').value);
   draw();
 });
 play.addEventListener('click', () => {
   if (timer) { stop(); draw(); return; }
   if (done(total)) reset();
   started = true;
-  timer = setInterval(tick, 75);
+  timer = setInterval(tick, 125);
   tick();
 });
 byId('reset').addEventListener('click', reset);
@@ -175,7 +176,9 @@ function showPeriod(selected) {
   }
   sumRow.cells[0].textContent = selected.textContent;
   fillRow(sumRow,input,output);
-  byId('usage-summary').textContent = selected.textContent + '共 ' + value(input + output) + ' Token';
+  byId('usage-index').hidden = key !== 'lifetime';
+  const summary = key === 'latest' ? '各任务最近一次合计' : key === 'lifetime' ? '累计可拆分' : selected.textContent + '共';
+  byId('usage-summary').textContent = summary + ' ' + value(input + output) + ' Token';
 }
 examples.forEach((row,index) => {
   const name = row.cells[0];

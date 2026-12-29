@@ -8,12 +8,12 @@
 
 | 功能 | 具体改法 | 源码包中的位置 |
 | --- | --- | --- |
-| GPT 多开 | 从 2 路开始，最多 8 项并行。按依赖派单，忙时降载，重跑跳过已完成项 | `wanvpn/helpers/batch.py` |
-| 上传分流 | 同一网关下，符合条件的小请求直发，其他请求按大小分队。拿到响应头就放行下一项 | `wanvpn/opencodex/codex-upload.ts` |
+| GPT 多开 | 从 2 路开始，最多 100 项并行。按依赖派单，忙时降载，重跑跳过已完成项 | `wanvpn/helpers/batch.py` |
+| 上传分流 | 同一网关下，符合条件的小请求直发，其他请求按大小分队，兼顾不同任务。拿到响应头就放行下一项 | `wanvpn/opencodex/codex-upload.ts` |
 | 减少传输 | 长内容用 Zstd 无损压缩，至少节省 5% 才采用。排队和网络请求分别计时 | `wanvpn/opencodex/responses.diff` |
-| 线路与用量 | 看 GPT 实际峰值、四路合成测速和 Token 用量。增加暖橙主题与小梯子图标 | `src/pages/collaboration.tsx` |
+| 线路与用量 | 区分本机排队退回和其他 429。线路页跟踪近一分钟上传情况，10 MiB/s 为参考值 | `src/pages/collaboration.tsx` |
 | 任务用量 | 按会话和队列任务读取计量回执，按本机日期归日，支持搜索和切换排序 | `wanvpn/helpers/gpt_tokens.py`、`src/pages/task-tokens.tsx` |
-| 首页汇总 | 按根任务去重，悬停可查看精确的累计值和未拆分记录 | `src/components/home/orange-overview.tsx` |
+| 首页汇总 | 按根任务去重，总量取本机 Codex 索引，未拆分量单列。索引可能含继承用量，仅供核对 | `src/components/home/orange-overview.tsx` |
 
 安装应用即可使用任务队列。压缩和分流需要另外适配 OpenCodex 2.7.35，安装包不会自动修改它。浏览器里的聊天窗口不会自动接入。
 
@@ -23,9 +23,9 @@
 
 - 任务页每 5 秒检查一次回执，列出最近一次、今日、累计的输入和输出。点开任务可查看近 60 秒均速、缓存命中、推理和回报次数。
 - 今日从本机零点开始。缓存包含在输入中，推理包含在输出中。没有分项的历史记录单列，未回报显示为「—」。
-- 首页按根任务去重，显示可拆分的累计输入与输出。首页速率取网关近 5 分钟的数据。
+- 首页按根任务去重，输入和输出只累计可拆分的回执。首页速率取网关近 5 分钟的数据。
 
-[试用示例数据](https://dashizhihuan2018-source.github.io/wanvpn-download/#usage) · [安装说明](https://dashizhihuan2018-source.github.io/wanvpn-download/#install) · [上一版 2.6.0（26007.3）](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/tag/v2.6.0-26007.3)
+[试用示例数据](https://dashizhihuan2018-source.github.io/wanvpn-download/#usage) · [安装说明](https://dashizhihuan2018-source.github.io/wanvpn-download/#install) · [上一版 2.6.2](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/tag/v2.6.2)
 
 ## 怎么复测
 
@@ -33,6 +33,6 @@
 2. 分开记录代理总流量、GPT 上传峰值、整段均速和超时次数。
 3. 如果首个回复变慢或超时增多，回到上一个稳定档位。
 
-[实测摘要](VERIFY.md) · [公开下载页](https://dashizhihuan2018-source.github.io/wanvpn-download/) · [对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.6.2/WanVPN-2.6.2-source.zip)
+[实测摘要](VERIFY.md) · [公开下载页](https://dashizhihuan2018-source.github.io/wanvpn-download/) · [对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.0/WanVPN-2.7.0-source.zip)
 
 Copyright © 2026 Nankong. 保留所有权利
