@@ -26,8 +26,8 @@ for (const item of choices) {
     }
     byId('zoom').disabled = true;
     previewStatus.hidden = true;
-    preview.src = 'assets/' + page + '-' + theme + '.png?v=2.7.0';
-    preview.alt = '万能VPN 2.7.0 ' + (theme === 'light' ? '浅色' : '深色') + captions[page] + '，示例数据';
+    preview.src = 'assets/' + page + '-' + theme + '.png?v=2.7.6';
+    preview.alt = '万能VPN ' + (page === 'home' ? '2.7.6 ' : '2.7.0 ') + (theme === 'light' ? '浅色' : '深色') + captions[page] + '，示例数据';
     if (preview.complete) updatePreview();
   });
 }
@@ -150,6 +150,7 @@ function bindCopy(buttonId,sourceId,statusId,name) {
   });
 }
 bindCopy('copy','checksum','copied',' SHA-256');
+bindCopy('winCopy','winChecksum','winCopied',' SHA-256');
 bindCopy('copyPrompt','promptText','promptStatus','提示词');
 
 // All four examples are local fixtures. No account, file or network access.

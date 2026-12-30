@@ -114,8 +114,8 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
 .digest{background:#fffbf3;border:1px solid #f2d7ba;gap:10px;border-radius:11px;padding:8px 10px 8px 15px;font-size:14px;margin-top:12px;justify-content:space-between}
 .digest code{word-break:break-all;color:#794724;user-select:all}
 .digest button{flex:none;width:34px;height:34px;justify-content:center;border-radius:8px;color:#aa4710;background:#ffe9cf}
-#copied{font-size:13px;color:#9d3b09}
-#copied:empty{display:none}
+#copied,#winCopied{font-size:13px;color:#9d3b09}
+#copied:empty,#winCopied:empty{display:none}
 .faq h2{margin-top:13px}
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;font-size:17px;line-height:1.5;justify-content:space-between;gap:15px;padding:21px 0;font-weight:600;cursor:pointer}
@@ -226,3 +226,23 @@ dialog img{width:auto;max-width:94vw;max-height:89vh;max-height:89dvh;border-rad
  .flight{min-width:70px;width:17%;top:-9%;left:-10%}
  .recipe{margin-top:12px}.nav{padding-top:12px}
 }
+
+/* Platform downloads */
+.actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);max-width:385px;gap:10px 12px}
+.actions .btn{padding-inline:8px}
+.actions .version{margin:0;text-align:center;line-height:1.5;text-decoration:underline;text-decoration-color:#ca773f66;text-underline-offset:3px}
+.quick-links{display:flex;align-items:center;gap:20px;margin-top:24px;font-size:14px;font-weight:630;color:#a7440c}
+.quick-links a{display:inline-flex;align-items:center;gap:5px;margin:0}
+.quick-links a:hover,.actions .version:hover{color:#8e3100;text-decoration:underline;text-underline-offset:4px}
+.screen img{aspect-ratio:1432/985}
+#shot[src*="queue-"],#shot[src*="tokens-"]{aspect-ratio:1056/760}
+.install code{overflow-wrap:anywhere}
+.install .inline{color:#a7440c}
+#windows .install-inner{border-top:1px solid #e8c6a7}
+#windows .eyebrow{margin-bottom:14px}
+@media(max-width:930px){.actions{gap:8px}.quick-links{gap:15px;font-size:13px}.quick-links .recipe{font-size:inherit}}
+@media(max-width:755px){.actions{margin-inline:auto}.quick-links{justify-content:center}}
+@media(max-width:365px){.quick-links{gap:12px;font-size:12px}.actions .version{font-size:10px}.actions .btn{gap:4px}}
+
+@media(max-width:440px){.actions .version{font-size:11px}.install .btn{font-size:14px}.intro{width:100%}}
+@media(max-width:365px){.actions .version{font-size:10px}.install .btn{font-size:13px}.lede{font-size:14px}}

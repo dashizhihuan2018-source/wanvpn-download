@@ -1,22 +1,21 @@
-# 万能VPN · 验证摘要
+# 万能VPN 2.7.6 · 验证摘要
 
-## 2.7.0 隔离验证
+[安装与下载](https://dashizhihuan2018-source.github.io/wanvpn-download/#install) · [两个平台对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/WanVPN-2.7.6-source.zip) · [本版校验清单](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/SHA256SUMS.txt)
 
-| 检查 | 结果 |
+| 范围 | 实际结果 |
 | --- | --- |
-| 任务与网关 | 20 项本地单元测试、Go 竞态检测、32 项网关测试通过。本机与网关模式分别核对 3 项，暂停、继续和重跑无重复 |
-| 133 项回环 | 120 个平方、12 个小计、1 个汇总，合计 583,220。8 路和 100 路两组结果及依赖全部正确，重跑新增 0 次请求 |
-| 100 路同时在途 | 使用实际 Codex CLI、隔离的 OpenCodex 副本和两个本地 AnyTLS 内核。模拟上游同时收到 100 路请求。保持响应流打开时，另有独立合成上传，持续超过 60 秒 |
-| 100 个任务连续收发 | 每个模拟任务 22 轮，共 2,200 次请求，逐次核对序号、上一轮回复和新数据摘要。无额外测速流，无重放，无错误 |
-| Token 统计 | 按任务核对最近一次、今日、累计与近 60 秒。示例中累计输入 84,850，输出 12,240，另有 1,050 未拆分，索引共 98,140 |
-| 源码复建 | 7 个上游资源和 3 个源码归档校验通过。重建后 45 个文件相同，主程序仅构建 UUID 和临时签名不同 |
+| Mac · Apple Silicon | 已安装 R2 修订，包内 46 个文件与安装版一致。临时签名严格校验通过。首页、队列及用量在浅深色和常规、紧凑窗口下检查通过 |
+| Windows x64 | 在默认路径、已配置 Clash Verge Rev 2.6.0、Python 3.12 和 WebView2 的电脑上核对新版。首页、并发页已打开，托盘图标已登记。切换后订阅、选线、规则、模式、端口、系统代理和 TUN 与切换前一致 |
+| Windows 网络 | 经原系统代理访问 ChatGPT、Microsoft 和 Mozilla，均收到 HTTP 200 的 HTML 页面。两轮匿名接口检查均返回预期的未登录响应，未检验用户登录或模型生成 |
+| Windows 发布包 | 主程序、WebView2 加载库和 37 个辅助文件与实机版相同。公开版去除工作站验收工具，增加通用说明和清单校验。在 CrossOver 隔离环境复验原生程序自测、配置备份、选线失败回退、缺依赖及文件损坏时停止 |
+| 离线自测 | 两端均为 133/133，120 个平方、12 个小计、1 个汇总，合计 583,220。重复提交与外部模型调用均为 0 |
+| Mac 本机回环 | 23 个辅助测试、Go 竞态检测、32 个可选网关测试通过。真实 Codex CLI 配合本机模拟服务，8 路和 100 路分别核对 133 个结果、依赖及重跑。另用 100 个模拟任务各收发 22 轮，2,200 次全部核对通过 |
+| 对应源码 | Mac 重建后 45 个文件相同，主程序仅构建 UUID 和临时签名有差异。Windows 重建主程序仅 PE 时间戳不同。三个随附上游源码归档校验通过 |
 
-测试只使用本机模拟上游，不涉及公网模型。队列并行任务、网关上传请求和线路吞吐分别计量。10 MiB/s 是 2.7.0 的上传参考值，尚未验证公网持续达标。源码包内的 `wanvpn/BUILD.md` 提供复测命令，`wanvpn/evidence` 提供分组记录。
+切换应用时代理可能短时不可用。请等当前任务结束再退出旧版，保留配置备份。Windows 实机验证覆盖已配置的电脑，未验证全新系统和其他安装路径。Mac 未做 Apple 公证，Windows 无商业代码签名。公网持续速率和付费模型并发未验证。
 
-安装包的 SHA-256 以[本版清单](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.0/SHA256SUMS.txt)为准。网站预览使用 2.7.0 界面组件和虚构数据。安装包及源码包中保留的组件署名沿用原始改版日期。
+网站使用示例数据，首页预览取自 2.7.6，队列和用量预览沿用 2.7.0。源码中的历史记录按文件标明的版本解读。
 
-[上版验证摘要](https://github.com/dashizhihuan2018-source/wanvpn-download/blob/v2.6.2/VERIFY.md)保留历史实网采样。
-
-[下载页](https://dashizhihuan2018-source.github.io/wanvpn-download/) · [对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.0/WanVPN-2.7.0-source.zip) · [改造说明](GUIDE.md)
+[改造说明](GUIDE.md) · [上一版验证记录](https://github.com/dashizhihuan2018-source/wanvpn-download/blob/v2.7.0/VERIFY.md)
 
 Copyright © 2026 Nankong. 保留所有权利

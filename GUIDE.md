@@ -2,9 +2,15 @@
 
 请改造现有 Clash Verge，保留订阅和规则，为 GPT 多开加入请求分流、无损压缩和自适应并发，上传不限速，实测峰值、均速和超时率。
 
+## 两个系统如何安装
+
+[Mac 使用说明](https://dashizhihuan2018-source.github.io/wanvpn-download/#install) · [Windows 增强版使用说明](https://dashizhihuan2018-source.github.io/wanvpn-download/#windows)
+
+Windows 保留已配置的 Clash Verge Rev 2.6.0 x64。用户安装说明在 INSTALL.txt，构建和原生自测方法见源码包 wanvpn/windows/BUILD.md。选线使用本机的手动分组，系统端口从本机读取，不自动应用 Mac 的 OpenCodex 补丁。
+
 ## 梯子怎么改
 
-保留原应用标识、订阅、规则和 Mihomo 内核。把任务排队放进应用，把多窗口上传分流放进可选的 OpenCodex 补丁。
+保留原应用标识、订阅、规则和 Mihomo 内核。把任务排队放进应用，在 Mac 上把多窗口上传分流放进可选的 OpenCodex 补丁。
 
 | 功能 | 具体改法 | 源码包中的位置 |
 | --- | --- | --- |
@@ -23,9 +29,9 @@
 
 - 任务页每 5 秒检查一次回执，列出最近一次、今日、累计的输入和输出。点开任务可查看近 60 秒均速、缓存命中、推理和回报次数。
 - 今日从本机零点开始。缓存包含在输入中，推理包含在输出中。没有分项的历史记录单列，未回报显示为「—」。
-- 首页按根任务去重，输入和输出只累计可拆分的回执。首页速率取网关近 5 分钟的数据。
+- 首页按根任务去重，输入和输出只累计可拆分的回执。使用配套网关时，首页速率取网关近 5 分钟的数据。
 
-[试用示例数据](https://dashizhihuan2018-source.github.io/wanvpn-download/#usage) · [安装说明](https://dashizhihuan2018-source.github.io/wanvpn-download/#install) · [上一版 2.6.2](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/tag/v2.6.2)
+[试用示例数据](https://dashizhihuan2018-source.github.io/wanvpn-download/#usage) · [安装说明](https://dashizhihuan2018-source.github.io/wanvpn-download/#install) · [上一版 2.7.0](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/tag/v2.7.0)
 
 ## 怎么复测
 
@@ -33,6 +39,6 @@
 2. 分开记录代理总流量、GPT 上传峰值、整段均速和超时次数。
 3. 如果首个回复变慢或超时增多，回到上一个稳定档位。
 
-[实测摘要](VERIFY.md) · [公开下载页](https://dashizhihuan2018-source.github.io/wanvpn-download/) · [对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.0/WanVPN-2.7.0-source.zip)
+[实测摘要](VERIFY.md) · [公开下载页](https://dashizhihuan2018-source.github.io/wanvpn-download/) · [对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/WanVPN-2.7.6-source.zip)
 
 Copyright © 2026 Nankong. 保留所有权利
