@@ -7,16 +7,16 @@
   <meta name="robots" content="index,follow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'self' file:; script-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <meta name="description" content="下载万能VPN 2.7.6 和对应源码。在 Mac 和 Windows 上管理最多 100 路 GPT 任务，按任务查看最近一次、今日和累计 Token 输入与输出。">
+  <meta name="description" content="下载万能VPN。Mac 2.7.6 R4 更新山景首页和 Token 统计，打开即可查看近 7 天的用量。提供 Windows x64 2.7.6、两个版本的源码和校验值。">
   <link rel="canonical" href="https://dashizhihuan2018-source.github.io/wanvpn-download/">
-  <meta property="og:title" content="万能VPN 2.7.6 · GPT 并发与任务 Token 统计">
+  <meta property="og:title" content="万能VPN 2.7.6 · Token 统计与网络概览">
   <meta property="og:description" content="查看每个任务的 Token 输入和输出，按本机日期统计今日与累计用量。提供 macOS 和 Windows 安装包、源码和校验值。">
-  <meta property="og:image" content="https://dashizhihuan2018-source.github.io/wanvpn-download/assets/home-light.png?v=2.7.6">
+  <meta property="og:image" content="https://dashizhihuan2018-source.github.io/wanvpn-download/assets/home-light.png?v=2.7.6-r4">
   <meta property="og:url" content="https://dashizhihuan2018-source.github.io/wanvpn-download/">
-  <title>万能VPN 2.7.6 · GPT 并发与任务 Token 统计</title>
+  <title>万能VPN 2.7.6 · Token 统计与网络概览</title>
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css?v=2.7.6">
-  <script src="main.js?v=2.7.6" defer></script>
+  <link rel="stylesheet" href="style.css?v=2.7.6-r4">
+  <script src="main.js?v=2.7.6-r4" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -38,35 +38,35 @@
   <div class="sky" id="top">
     <header class="nav wrap">
       <a href="#top" class="brand"><img alt="" src="assets/ladder.svg" width="47" height="47">万能VPN</a>
-      <nav aria-label="页面导航"><a href="#usage">任务用量</a><a href="#guide">改造手记</a><a href="#demo">并发演示</a><a href="#install">安装指南</a><a href="#faq">常见问题</a></nav>
-      <a class="repo" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/WanVPN-2.7.6-source.zip" download><svg><use href="#i-repo"/></svg>下载源码<svg class="out"><use href="#i-download"/></svg></a>
+      <nav aria-label="页面导航"><a href="#usage">任务用量</a><a href="#guide">改造手记</a><a href="#demo">离线演示</a><a href="#install">安装指南</a><a href="#faq">常见问题</a></nav>
+      <a class="repo" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6-r4/WanVPN-2.7.6-R4-source.zip" download><svg><use href="#i-repo"/></svg>Mac 源码<svg class="out"><use href="#i-download"/></svg></a>
     </header>
     <main id="content" class="hero wrap">
       <div class="intro">
-        <div class="edition"><span></span>万能VPN 2.7.6 &nbsp; / &nbsp; macOS + Windows</div>
-        <h1>GPT 多开，<br><em>井井有条。</em></h1>
-        <p class="lede">沿用本机线路，最多并行 100 项任务。<br class="desktop">逐项查看 Token 用量，按日追踪流量。</p>
+        <div class="edition"><span></span>Mac 2.7.6 R4 &nbsp; / &nbsp; Windows 2.7.6</div>
+        <h1>每天用了<br><em>多少 Token？</em></h1>
+        <p class="lede">按天看趋势，按任务查明细。<br class="desktop">在 Mac 上打开 Token，先看近 7 天。</p>
         <div class="actions">
-          <a class="btn primary download" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/WanVPN-2.7.6-macOS-arm64.zip" download aria-label="下载 macOS 版，Apple Silicon"><svg><use href="#i-download"/></svg>下载 macOS</a>
+          <a class="btn primary download" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6-r4/WanVPN-2.7.6-R4-macOS-arm64.zip" download aria-label="下载 macOS 版，Apple Silicon"><svg><use href="#i-download"/></svg>下载 macOS</a>
           <a class="btn ghost download" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/WanVPN-2.7.6-Windows-x64.zip" download aria-label="下载 Windows x64 版，需已配置 Clash Verge"><svg><use href="#i-download"/></svg>下载 Windows</a>
           <a class="version" href="#install">Apple Silicon · macOS 13+</a>
           <a class="version" href="#windows">x64 · 需 Clash Verge</a>
         </div>
         <div class="quick-links"><a class="recipe" href="#prompt"><svg><use href="#i-copy"/></svg>改造提示词</a>
-          <a class="try" href="#demo"><svg><use href="#i-play"/></svg>试试并发</a>
+          <a class="try" href="#demo"><svg><use href="#i-play"/></svg>离线演示</a>
           <a href="#install">安装指南 ↓</a></div>
       </div>
       <figure class="showcase">
         <div class="aurora" aria-hidden="true"></div>
         <img class="flight" src="assets/flight.svg" alt="">
         <button type="button" id="zoom" class="screen" aria-label="放大查看应用界面" aria-haspopup="dialog">
-          <img id="shot" width="2864" height="1970" src="assets/home-light.png?v=2.7.6" alt="万能VPN 2.7.6 浅色网络概览，示例数据">
+          <img id="shot" width="2864" height="1970" src="assets/home-light.png?v=2.7.6-r4" alt="万能VPN 2.7.6 R4 浅色网络概览，示例数据">
           <span><svg><use href="#i-max"/></svg></span>
         </button>
         <figcaption>
           <div class="chooser" aria-label="界面预览" role="group">
             <button type="button" data-page="home" aria-pressed="true">网络概览</button>
-            <button type="button" data-page="queue" aria-pressed="false">并发队列</button>
+            <button type="button" data-page="history" aria-pressed="false">Token 统计</button>
             <button type="button" data-page="tokens" aria-pressed="false">任务用量</button>
             <i></i>
             <button type="button" data-theme="light" aria-pressed="true" aria-label="预览浅色界面" title="浅色"><svg><use href="#i-sun"/></svg></button>
@@ -91,7 +91,7 @@
         <button type="button" data-period="lifetime" aria-pressed="false">累计</button>
       </div>
     </div>
-    <p class="usage-lede">在「GPT 并发 → Token 统计 → 任务实时用量」中，按名称或编号查找任务。页面每 5 秒刷新，有新回执时更新数字。</p>
+    <p class="usage-lede">Mac 版在「Token → 任务实时用量」按名称或编号查找任务。Windows 版从「GPT 并发 → Token 统计」进入。页面每 5 秒刷新，有新回执时更新数字。</p>
     <div class="usage-panel">
       <table aria-label="任务 Token 用量示例" id="samples">
         <thead><tr><th scope="col">示例任务</th><th scope="col">输入</th><th scope="col">输出</th><th scope="col">合计</th></tr></thead>
@@ -115,12 +115,12 @@
     <h2 id="guide-title">从 Clash Verge 到万能VPN</h2>
     <div class="features" id="features">
       <article><span><svg><use href="#i-flex"/></svg></span><div><h3>怎么改</h3><p>两个版本都沿用本机订阅和规则。Windows 从原客户端读取端口，Mac 可选装 OpenCodex 上传补丁。</p></div></article>
-      <article><span><svg><use href="#i-tasks"/></svg></span><div><h3>加了什么</h3><p>首页按根任务去重，列出索引总量和未拆分用量。队列默认 2 路，最多 100 路，支持查看当前批次明细。</p></div></article>
-      <article><span><svg><use href="#i-chart"/></svg></span><div><h3>效果怎样</h3><p>两端都通过 <strong>133 项</strong>离线自测。首页可按日、按月查看流量，统计从启用计量时开始。</p></div></article>
+      <article><span><svg><use href="#i-tasks"/></svg></span><div><h3>加了什么</h3><p>Mac 首页放大山景，收紧流量图。打开 Token 就能看近 7 天的用量，点柱形图查当天明细。</p></div></article>
+      <article><span><svg><use href="#i-chart"/></svg></span><div><h3>效果怎样</h3><p>首页按根任务去重，列出索引总量和未拆分用量。流量可按日、按月查看，从启用计量时开始记录。</p></div></article>
     </div>
     <div class="prompt" id="prompt">
       <div class="prompt-top">
-        <h3>一句话提示词</h3>
+        <h3>早期改造提示词</h3>
         <button type="button" class="btn primary" id="copyPrompt" aria-describedby="promptStatus"><svg><use href="#i-copy"/></svg>复制提示词</button>
       </div>
       <p id="promptText">请改造现有 Clash Verge，保留订阅和规则，为 GPT 多开加入请求分流、无损压缩和自适应并发，上传不限速，实测峰值、均速和超时率。</p>
@@ -130,7 +130,7 @@
   </section>
   <section class="demo wrap" id="demo" aria-labelledby="demo-title">
     <div class="demo-intro">
-      <div class="eyebrow">离线演示</div>
+      <div class="eyebrow">Windows 版 · 离线演示</div>
       <h2 id="demo-title">133 项任务，<br>先分工，再汇总。</h2>
       <p>先计算 1 到 120 的平方，每十个数做一次小计。最后，等 12 份小计都交齐，再算出总和。</p>
       <p class="muted">拖动滑块，在 1 至 100 路之间调整并发上限。演示只在浏览器内计算，不连接模型，也不消耗额度。</p>
@@ -149,24 +149,24 @@
     <div><span>133 <small>/ 133</small></span><p>合成任务结果正确</p></div>
     <div><span>100 <small>路</small></span><p>离线自测并发峰值</p></div>
     <div><span>0 <small>次</small></span><p>再次运行时重复提交</p></div>
-    <p>Mac 和 Windows 在本机运行同一组离线任务，总和均为 583,220。未调用公网模型，实际并发取决于服务配额和负载。<a href="https://github.com/dashizhihuan2018-source/wanvpn-download/blob/main/VERIFY.md" target="_blank" rel="noreferrer">查看记录 ↗</a></p>
+    <p>Windows 2.7.6 及此前的 Mac 2.7.6 在本机完成同一组离线任务，总和均为 583,220。Mac R4 已移除并发队列入口。<a href="https://github.com/dashizhihuan2018-source/wanvpn-download/blob/main/VERIFY.md" target="_blank" rel="noreferrer">查看记录 ↗</a></p>
   </section>
   <section class="install" id="install" aria-labelledby="install-title">
     <div class="wrap install-inner">
       <div>
         <img src="assets/ladder.svg" class="app-icon" width="82" height="82" alt="">
         <h2 id="install-title">在 Mac 上使用</h2>
-        <p>适用于 Apple Silicon Mac。使用全部功能需要 macOS 13 或以上和 Xcode 命令行工具。请自备代理配置。<br><a class="inline" href="#windows">查看 Windows 安装步骤 ↓</a></p>
-        <a class="btn primary download" download href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/WanVPN-2.7.6-macOS-arm64.zip"><svg><use href="#i-download"/></svg>下载 macOS 版 · 68.5 MiB</a>
-        <a class="source-link" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/WanVPN-2.7.6-source.zip" download><svg><use href="#i-download"/></svg>下载本版对应源码</a>
-        <a class="source-link" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/SHA256SUMS.txt" download><svg><use href="#i-download"/></svg>下载两端安装包和源码的 SHA-256</a>
-        <a class="inline previous" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/tag/v2.7.0">历史版本 2.7.0↗</a>
+        <p>2.7.6 R4 适用于 Apple Silicon Mac。使用全部功能需要 macOS 13 或以上和 Xcode 命令行工具。请自备代理配置。<br><a class="inline" href="#windows">查看 Windows 安装步骤 ↓</a></p>
+        <a class="btn primary download" download href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6-r4/WanVPN-2.7.6-R4-macOS-arm64.zip"><svg><use href="#i-download"/></svg>下载 macOS 版 · 68.5 MiB</a>
+        <a class="source-link" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6-r4/WanVPN-2.7.6-R4-source.zip" download><svg><use href="#i-download"/></svg>下载本版对应源码</a>
+        <a class="source-link" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6-r4/SHA256SUMS.txt" download><svg><use href="#i-download"/></svg>下载 Mac 版 SHA-256 清单</a>
+        <a class="inline previous" href="https://github.com/dashizhihuan2018-source/wanvpn-download/releases/tag/v2.7.6">历史版本 2.7.6↗</a>
       </div>
       <ol>
         <li><h3>下载并核对安装包</h3><p>在终端输入 <code>shasum -a 256</code>，加一个空格，拖入安装包后回车。结果应与下方一致。</p>
-          <div class="digest"><code id="checksum">8f1de818c32f844456a583c875c76ddfe25b9ec4e95a7770382bd54c91db6933</code><button id="copy" type="button" title="复制 Mac 版 SHA-256" aria-label="复制 Mac 版 SHA-256"><svg><use href="#i-copy"/></svg></button></div><span id="copied" role="status"></span></li>
+          <div class="digest"><code id="checksum">a8f242b2a9bfe4e82f715fb7908224029b8956b67fbca5030483c4461c2a3186</code><button id="copy" type="button" title="复制 Mac 版 SHA-256" aria-label="复制 Mac 版 SHA-256"><svg><use href="#i-copy"/></svg></button></div><span id="copied" role="status"></span></li>
         <li><h3>备份配置后安装</h3><p>先备份应用与配置。切换可能暂时断网。等任务结束后退出旧版万能VPN 或 Clash Verge，解压并将「万能VPN」移入「应用程序」。两者沿用同一配置，只运行一个。本版仅有临时签名，未经 Apple 公证。若系统阻止打开，请保留原版或审阅源码后自行构建。</p></li>
-        <li><h3>先跑一次离线自测</h3><p>安装 Xcode 命令行工具后，在「GPT 并发 → 并发队列」运行自测。正式派单需已登录的 Codex CLI 和本机 Git 工作目录。建议从 2 路开始。</p></li>
+        <li><h3>检查首页与 Token 用量</h3><p>确认订阅和代理模式与原先一致。打开「Token」看近 7 天统计，切到「任务实时用量」查单个任务。统计来自本机可读取的 Codex 记录。</p></li>
       </ol>
     </div>
   </section>
@@ -194,9 +194,9 @@
       <details><summary>为什么任务还在执行，用量却没有变化？<svg><use href="#i-plus"/></svg></summary><p>任务页每 5 秒读取本机的计量回执。服务尚未回报时显示「待回报」或「—」。近 60 秒均速按这一分钟收到的输入和输出分别除以 60 计算。使用配套网关时，首页速率取自网关近 5 分钟的记录。</p></details>
       <details><summary>今日和累计用量怎么计算？<svg><use href="#i-plus"/></svg></summary><p>今日从本机零点开始，累计覆盖可读取的历史记录。输入已含缓存命中，输出已含推理。旧记录只有总量时会单列，缺日期的用量只计入累计。首页按根任务去重，明细页逐条列出会话和队列任务。</p></details>
       <details><summary>为什么首页总 Token 和输入输出之和会不同？<svg><use href="#i-plus"/></svg></summary><p>首页总量来自本机 Codex 索引，可能包含派生会话继承的用量。输入和输出只统计已收到的计量明细。尚未拆分的记录、尚未写入索引的回执都可能造成差异。索引总量仅供核对，费用以服务商账单为准。</p></details>
-      <details><summary>100 路并发能跑到 10 MiB/s 吗？<svg><use href="#i-plus"/></svg></summary><p>100 路是任务上限。10 MiB/s 是上传参考值，持续达到该速度需要约 83.89 Mbps 有效上行，还受节点和服务负载影响。尚未验证公网持续达标。首页显示代理合计流量，截图仅说明界面。线路容量可参考「线路与诊断」三轮合成测速，GPT 实际上行看分组采样。</p></details>
-      <details><summary>能给多个已打开的 GPT 窗口统一排队吗？<svg><use href="#i-plus"/></svg></summary><p>应用队列负责从这里提交的任务。Mac 上多个窗口共用同一个已适配的 OpenCodex 服务时，符合条件的请求会共享上传队列。浏览器和其他独立服务的请求不会自动纳入。</p></details>
-      <details><summary>会改动我的订阅或 OpenCodex 吗？<svg><use href="#i-plus"/></svg></summary><p>安装包不含订阅、节点账号和 API 密钥，沿用原应用配置。使用 GPT 线路功能需有唯一的、名称包含 ChatGPT 的手动选择组。源码包附可选的 OpenCodex 上传补丁，应用不会自动改写服务。Mac 可选择沿用 CLI 网络，流量可能不经过代理。Windows 使用原有混合端口，GPT 选线和正式派单需要规则模式及上述手动分组。正式派单需登录 Codex CLI 并选择本机 Git 目录。</p></details>
+      <details><summary>Windows 版 100 路并发能跑到 10 MiB/s 吗？<svg><use href="#i-plus"/></svg></summary><p>100 路是任务上限。10 MiB/s 是上传参考值，持续达到该速度需要约 83.89 Mbps 有效上行，还受节点和服务负载影响。尚未验证公网持续达标。首页显示代理合计流量，截图仅说明界面。线路容量可参考「线路与诊断」三轮合成测速，GPT 实际上行看分组采样。</p></details>
+      <details><summary>能给多个已打开的 GPT 窗口统一排队吗？<svg><use href="#i-plus"/></svg></summary><p>Mac R4 已移除并发队列入口。Windows 应用队列负责从这里提交的任务。Mac 上多个窗口共用同一个已适配的 OpenCodex 服务时，符合条件的请求会共享上传队列。浏览器和其他独立服务的请求不会自动纳入。</p></details>
+      <details><summary>会改动我的订阅或 OpenCodex 吗？<svg><use href="#i-plus"/></svg></summary><p>安装包不含订阅、节点账号和 API 密钥，沿用原应用配置。使用 GPT 线路功能需有唯一的、名称包含 ChatGPT 的手动选择组。源码包附可选的 OpenCodex 上传补丁，应用不会自动改写服务。Windows 使用原有混合端口，GPT 选线和正式派单需要规则模式及上述手动分组。正式派单需登录 Codex CLI 并选择本机 Git 目录。</p></details>
       <details><summary>哪些数据会发往外部？<svg><use href="#i-plus"/></svg></summary><p>网站托管在 GitHub Pages。预览与演示使用虚构任务，无需账号。用量示例在浏览器内运行，无法读取你的本机任务。应用中的真实派单会把任务和相关上下文发给模型服务，并消耗额度。线路测速会访问外部测速服务。</p></details>
     </div>
   </section>

@@ -4,7 +4,7 @@ const byId = id => document.getElementById(id);
 const viewer = byId('viewer');
 const preview = byId('shot');
 const choices = document.querySelectorAll('.chooser button');
-const captions = {home:'网络概览', queue:'并发队列', tokens:'任务用量'};
+const captions = {home:'网络概览', history:'Token 统计', tokens:'任务用量'};
 const previewStatus = byId('previewStatus');
 function updatePreview() {
   const valid = preview.naturalWidth > 0;
@@ -26,8 +26,8 @@ for (const item of choices) {
     }
     byId('zoom').disabled = true;
     previewStatus.hidden = true;
-    preview.src = 'assets/' + page + '-' + theme + '.png?v=2.7.6';
-    preview.alt = '万能VPN ' + (page === 'home' ? '2.7.6 ' : '2.7.0 ') + (theme === 'light' ? '浅色' : '深色') + captions[page] + '，示例数据';
+    preview.src = 'assets/' + page + '-' + theme + '.png?v=2.7.6-r4';
+    preview.alt = '万能VPN ' + '2.7.6 R4 ' + (theme === 'light' ? '浅色' : '深色') + captions[page] + '，示例数据';
     if (preview.complete) updatePreview();
   });
 }

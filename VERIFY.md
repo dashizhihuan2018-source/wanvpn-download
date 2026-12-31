@@ -1,4 +1,24 @@
-# 万能VPN 2.7.6 · 验证摘要
+# 万能VPN · 验证摘要
+
+## Mac 2.7.6 R4
+
+[Mac 2.7.6 R4](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6-r4/WanVPN-2.7.6-R4-macOS-arm64.zip) · [源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6-r4/WanVPN-2.7.6-R4-source.zip) · [SHA-256](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6-r4/SHA256SUMS.txt)
+
+- 核对 Apple Silicon 安装包的本地签名、46 个文件的 SHA-256 和可执行权限。未做 Developer ID 签名或 Apple 公证。
+- 从 R4 应用源码包独立构建，32 项前端测试通过。重建后 45 个文件内容相同，主程序仅构建 UUID 与临时签名不同。
+- 浅色与深色检查覆盖首页山景、流量与设置，Token 默认显示近 7 天按日期统计和智能体明细。并发队列入口已移除。
+- 网站界面用示例数据渲染。真实用量取决于本机记录，不能用作账单。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| WanVPN-2.7.6-R4-macOS-arm64.zip | `a8f242b2a9bfe4e82f715fb7908224029b8956b67fbca5030483c4461c2a3186` |
+| WanVPN-2.7.6-R4-source.zip | `14ce4719884d5c40a55948b1da500550c9e6a1e461defdb146f238fcd05bbe80` |
+
+## Windows 2.7.6 和此前的 Mac 2.7.6
+
+[Windows 2.7.6](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/WanVPN-2.7.6-Windows-x64.zip) · [源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/WanVPN-2.7.6-source.zip) · [SHA-256](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/SHA256SUMS.txt)
+
+以下为原版 2.7.6 的历史测试。Windows 沿用该版安装包与源码。
 
 [安装与下载](https://dashizhihuan2018-source.github.io/wanvpn-download/#install) · [两个平台对应源码](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/WanVPN-2.7.6-source.zip) · [本版校验清单](https://github.com/dashizhihuan2018-source/wanvpn-download/releases/download/v2.7.6/SHA256SUMS.txt)
 
@@ -13,8 +33,6 @@
 | 对应源码 | Mac 重建后 45 个文件相同，主程序仅构建 UUID 和临时签名有差异。Windows 重建主程序仅 PE 时间戳不同。三个随附上游源码归档校验通过 |
 
 切换应用时代理可能短时不可用。请等当前任务结束再退出旧版，保留配置备份。Windows 实机验证覆盖已配置的电脑，未验证全新系统和其他安装路径。Mac 未做 Apple 公证，Windows 无商业代码签名。公网持续速率和付费模型并发未验证。
-
-网站使用示例数据，首页预览取自 2.7.6，队列和用量预览沿用 2.7.0。源码中的历史记录按文件标明的版本解读。
 
 [改造说明](GUIDE.md) · [上一版验证记录](https://github.com/dashizhihuan2018-source/wanvpn-download/blob/v2.7.0/VERIFY.md)
 
